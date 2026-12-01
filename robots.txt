@@ -1,0 +1,8 @@
+# AXIS · robots.txt
+# Nota: no GitHub Pages este ficheiro fica em /AXIS2/robots.txt e os motores de busca
+# só leem o da raiz do domínio. A proteção real é a meta "noindex" nas páginas do visualizador.
+User-agent: *
+Disallow: /viewer/
+Disallow: /ferramentas/
+Disallow: /AXIS2/viewer/
+Disallow: /AXIS2/ferramentas/

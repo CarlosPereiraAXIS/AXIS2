@@ -1,0 +1,10 @@
+{
+  "peca": "Suporte com casquilho Ø24 (exemplo)",
+  "cliente": "Cliente de teste",
+  "projeto": "Peça de demonstração",
+  "data": "2026-12-01",
+  "notas": "Modelo de exemplo gerado por código para testar o visualizador. Não é uma peça real.",
+  "unidades": "mm",
+  "ficheiro": "peca.stl",
+  "tamanho": 840184
+}
