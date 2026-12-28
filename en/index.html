@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXIS | Classic car parts, recreated and 3D printed</title>
+<meta name="description" content="Send photos and measurements of the part your car is missing. I recreate it in 3D, print it and deliver it ready to fit, or just the files. A project by a Mechanical Engineering student in Portugal.">
+<meta name="theme-color" content="#ececf0">
+<link rel="canonical" href="https://carlospereiraaxis.github.io/AXIS2/en/">
+<link rel="alternate" hreflang="pt" href="https://carlospereiraaxis.github.io/AXIS2/">
+<link rel="alternate" hreflang="en" href="https://carlospereiraaxis.github.io/AXIS2/en/">
+<link rel="alternate" hreflang="x-default" href="https://carlospereiraaxis.github.io/AXIS2/">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"AXIS","url":"https://carlospereiraaxis.github.io/AXIS2/en/","inLanguage":"en"},{"@type":"Service","name":"Classic car parts recreated in CAD and 3D printed","serviceType":"CAD modelling, reverse engineering and 3D printing","brand":{"@type":"Brand","name":"AXIS"},"areaServed":"PT","url":"https://carlospereiraaxis.github.io/AXIS2/en/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"It depends on size and complexity. The price covers the modelling, the material and the printing. Send photos and measurements and I'll reply with a fixed price, no strings attached."}},{"@type":"Question","name":"What measurements do I need to send?","acceptedAnswer":{"@type":"Answer","text":"Length, width, height and where any holes or clips are. Calipers help, but a ruler is enough to start. Photos with a ruler against the part are great. If a measurement is missing, I'll ask."}},{"@type":"Question","name":"Do you make the part or just the file?","acceptedAnswer":{"@type":"Answer","text":"Both. Usually I model it, print it and deliver the part ready to fit. If you already have a printer or a workshop you trust, I'll send just the files."}},{"@type":"Question","name":"What material do you print in?","acceptedAnswer":{"@type":"Answer","text":"PETG, TPU or PLA. PETG is the usual choice for car interiors, TPU is for flexible parts and PLA for prototypes. We agree the colour in the quote. The printer makes parts up to about 25 cm, and larger ones can be split into sections."}},{"@type":"Question","name":"What if it doesn't fit?","acceptedAnswer":{"@type":"Answer","text":"One adjustment is included. Tell me where it catches or where there's a gap, and I'll correct the model and print it again."}},{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"The date is agreed in the quote, before you accept. It depends on the part and the time of year: during classes and exams it may take longer."}},{"@type":"Question","name":"Do you only work with cars?","acceptedAnswer":{"@type":"Answer","text":"They're what I enjoy most, but no. Brackets, covers, adapters and appliance parts are fine too, as long as they aren't safety parts."}}]}]}</script>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="AXIS">
+<meta property="og:title" content="The part your car is missing, designed and 3D printed">
+<meta property="og:description" content="Send photos and measurements. Get the printed part, ready to fit, or just the files.">
+<meta property="og:url" content="https://carlospereiraaxis.github.io/AXIS2/en/">
+<meta property="og:image" content="https://carlospereiraaxis.github.io/AXIS2/img/partilha-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23003d99'/%3E%3Cstop offset='100%25' stop-color='%2333aaff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='26' y='2' width='12' height='60' rx='6' transform='rotate(45 32 32)' fill='url(%23a)'/%3E%3Crect x='26' y='2' width='12' height='60' rx='6' transform='rotate(-45 32 32)' fill='url(%23a)'/%3E%3C/svg%3E">
+
+<!-- GOOGLE ANALYTICS + MICROSOFT CLARITY + METRICOOL: só são carregados depois de o visitante aceitar cookies -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+function axisLoadAnalytics() {
+  if (location.hostname !== 'carlospereiraaxis.github.io') return; // não contar testes locais
+  if (window.__axisGA) return;
+  window.__axisGA = true;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=G-XKXJXV0785';
+  document.head.appendChild(s);
+  gtag('js', new Date());
+  gtag('config', 'G-XKXJXV0785', { anonymize_ip: true });
+  // Microsoft Clarity (mapas de calor e cliques). ID do projeto Clarity.
+  var AXIS_CLARITY_ID = 'yukydnwvzq';
+  if (AXIS_CLARITY_ID) {
+    (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",AXIS_CLARITY_ID);
+    window.clarity('consent');
+  }
+  // Metricool (estatísticas de visitas que aparecem no painel da AXIS).
+  var mc = document.createElement('script');
+  mc.async = true;
+  mc.src = 'https://tracker.metricool.com/resources/be.js';
+  mc.onload = function () { if (window.beTracker) beTracker.t({ hash: '71ffca86319b859bdc4f48458edf3cfc' }); };
+  document.head.appendChild(mc);
+}
+try { if (localStorage.getItem('axis-consent') === 'accepted') axisLoadAnalytics(); } catch (e) {}
+</script>
+
+<link rel="preload" href="../fontes/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Inter'; src: url('../fontes/inter.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+@font-face { font-family: 'Space Grotesk'; src: url('../fontes/space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+
+:root {
+  --bg: #ffffff;
+  --panel: #f5f5f7;
+  --line: #d2d2d7;
+  --text: #1d1d1f;
+  --muted: #62626a;
+  --link: #1f5fd1;
+  --btn: #1f5fd1;
+  --btn-hover: #3d8bff;
+  --field: #ffffff;
+  --field-line: #86868b;
+  --nav: rgba(255,255,255,.88);
+  --studio: #ececf0;
+  --ok: #15803d;
+  --warn: #a14a05;
+  --err: #c81e1e;
+  --r: 24px;
+  --tile: linear-gradient(180deg, #f6f7fa 0%, #e8ebf3 100%);
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --title: 'Space Grotesk', 'Inter', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 17px; line-height: 1.5; letter-spacing: -.012em; -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+h1, h2, h3 { margin: 0; font-family: var(--title); font-weight: 700; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; }
+p { margin: 0; }
+button { font: inherit; letter-spacing: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--btn-hover); outline-offset: 3px; border-radius: 4px; }
+section[id] { scroll-margin-top: 52px; }
+.wrap { width: 100%; max-width: 1068px; margin: 0 auto; padding: 0 22px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -80px; z-index: 200; background: var(--btn); color: #fff; padding: 10px 16px; border-radius: 8px; }
+.skip:focus { top: 12px; }
+.ico { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ico.fill { fill: currentColor; stroke: none; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0; background: var(--btn); color: #fff; font-size: 17px; cursor: pointer; }
+.btn:hover { background: #2a6fe6; text-decoration: none; }
+.btn[disabled] { opacity: .6; cursor: wait; }
+.btn.quiet { background: transparent; color: var(--link); box-shadow: inset 0 0 0 1px currentColor; }
+.linkish { background: none; border: 0; padding: 0; color: var(--link); cursor: pointer; }
+.linkish:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Navegação */
+.nav { position: sticky; top: 0; z-index: 50; background: var(--nav); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); }
+.nav-in { display: flex; align-items: center; height: 52px; gap: 8px; }
+.logo img { height: 22px; width: auto; }
+.nav-links { display: none; list-style: none; margin: 0 auto; padding: 0; }
+.nav-links a { color: var(--text); font-size: 14px; padding: 8px 16px; display: block; }
+.nav-right { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+.lang { color: var(--text); }
+.lang, .menu-btn { min-width: 44px; height: 44px; border: 0; background: none; cursor: pointer; font-size: 14px; display: grid; place-items: center; }
+.nav .btn { display: none; min-height: 32px; font-size: 14px; padding: 0 16px; }
+.drawer { display: none; padding: 4px 22px 24px; border-bottom: 1px solid var(--line); }
+.drawer.open { display: block; }
+.drawer a { display: block; color: var(--text); font-size: 24px; font-weight: 600; letter-spacing: -.02em; padding: 11px 0; }
+@media (min-width: 900px) {
+  .nav-links { display: flex; }
+  .nav-right { margin-left: 0; }
+  .nav .btn { display: inline-flex; }
+  .menu-btn, .drawer.open { display: none; }
+}
+
+/* Início */
+.hero { text-align: center; padding: 56px 0 0; }
+.hero h1 span { display: block; }
+.hero h1 { font-size: clamp(34px, 5.6vw, 68px); letter-spacing: -.038em; line-height: 1.05; max-width: 17em; margin: 0 auto; }
+.lead { font-size: clamp(18px, 2vw, 21px); line-height: 1.45; color: var(--muted); max-width: 37em; margin: 20px auto 0; text-wrap: pretty; }
+.cta { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 26px; margin-top: 28px; }
+.hero-fig { margin: 48px auto 0; max-width: 1024px; }
+figcaption, .cap { font-size: 14px; color: var(--muted); margin-top: 12px; }
+@media (min-width: 900px) { .hero { padding-top: 84px; } }
+
+/* A peça do início assenta no próprio fundo */
+.hero { background: linear-gradient(180deg, #f8f9fb 0%, #e6e9f1 100%); padding-bottom: 40px; }
+.hero .lead, .hero figcaption { color: #55555c; }
+.hero-prod { max-width: 860px; margin-top: 8px; }
+.hero-prod img { width: 100%; }
+.roda { position: relative; touch-action: pan-y; cursor: grab; border-radius: 24px; -webkit-user-select: none; user-select: none; }
+.roda.presa { cursor: grabbing; }
+.roda img { -webkit-user-drag: none; pointer-events: none; }
+.roda canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.roda.pronta img { visibility: hidden; }
+.roda-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(255,255,255,.85); color: var(--text); font-size: 15px; cursor: pointer; box-shadow: 0 2px 14px rgba(20,24,40,.1); transition: background-color .25s, transform .25s; }
+.roda-btn:hover { background: #fff; } .roda-btn:active { transform: scale(.97); }
+.roda-btn .ico { width: 18px; height: 18px; }
+
+/* Secções */
+.sec { padding: 64px 0; }
+.sec h2 { font-size: clamp(32px, 4.8vw, 52px); letter-spacing: -.034em; line-height: 1.07; }
+.sec-head { max-width: 720px; margin-bottom: 32px; }
+.sec-head p { font-size: clamp(18px, 2vw, 21px); line-height: 1.45; color: var(--muted); margin-top: 16px; text-wrap: pretty; }
+.sec.alt { background: var(--panel); }
+@media (min-width: 900px) { .sec { padding: 124px 0; } .sec-head { margin-bottom: 64px; } }
+
+/* Trabalhos: cada peça no seu bloco */
+.tiles { display: grid; gap: 16px; }
+.tile { display: flex; flex-direction: column; justify-content: space-between; border-radius: 28px; background: var(--tile); padding: 36px 24px 22px; overflow: hidden; text-align: center; }
+.tile-txt h3 { font-size: clamp(26px, 3vw, 34px); }
+.tile .car { color: var(--link); font-weight: 600; margin-top: 8px; }
+.tile .d { color: #55555c; margin: 12px auto 0; max-width: 34em; text-wrap: pretty; }
+.shot { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: center; border-radius: 18px; }
+.shot img { width: 100%; }
+.tile > .shot { max-width: 520px; margin: 18px auto 0; }
+.tile .cap { display: block; margin-top: 4px; color: #55555c; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+.duo { display: grid; gap: 16px; }
+.shot.foto { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--studio); }
+.shot.foto img { width: 100%; height: 100%; object-fit: cover; }
+.shot.foto[data-gallery="manivela"] img { object-position: 12% 50%; }
+.shot.foto .cap { position: absolute; left: 16px; bottom: 16px; margin: 0; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--text); }
+.tile > .shot.folha { max-width: 640px; margin-top: 28px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 14px 40px rgba(20,24,40,.12); }
+@media (min-width: 800px) {
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .tile { padding: 48px 36px 26px; }
+  .wide, .duo { grid-column: 1 / -1; }
+  .pair, .duo { grid-template-columns: 1fr 1fr; }
+  .shot.foto { aspect-ratio: auto; height: 100%; min-height: 0; }
+  .shot.foto img { position: absolute; inset: 0; }
+  .duo.troca .foto { order: -1; }
+}
+
+/* Caixa branca à volta de texto e formulário */
+.caixa { background: #fff; border-radius: 28px; padding: 28px 22px; box-shadow: 0 1px 2px rgba(20,24,40,.04), 0 12px 40px rgba(20,24,40,.06); }
+@media (min-width: 900px) { .caixa { padding: 40px; } }
+
+/* Como funciona */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.steps li { background: #fff; border-radius: 24px; padding: 26px 24px; box-shadow: 0 1px 2px rgba(20,24,40,.04), 0 12px 40px rgba(20,24,40,.06); }
+.steps b { display: block; font-family: var(--title); font-size: 21px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; margin-bottom: 8px; }
+.steps span { color: var(--muted); }
+@media (min-width: 640px) { .steps { grid-template-columns: 1fr 1fr; gap: 16px; } }
+@media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+
+/* O que faço */
+.sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+.label { display: block; color: var(--link); font-weight: 600; margin-bottom: 10px; }
+.offers { display: grid; gap: 16px; }
+.offer { display: flex; flex-direction: column; align-items: flex-start; padding: 32px 28px; border-radius: 28px; background: var(--tile); }
+.offer.main { background: radial-gradient(120% 90% at 60% 0%, #d6e5ff 0%, #e9f0fc 45%, #e8ebf3 100%); }
+.badge { font-size: 14px; font-weight: 600; color: #174ba8; background: #fff; border-radius: 999px; padding: 4px 12px; margin-bottom: 18px; }
+.ico.big { width: 38px; height: 38px; stroke-width: 1.4; margin-bottom: 18px; }
+.offer h3 { font-size: 27px; }
+.offer > p { color: #55555c; margin-top: 10px; }
+.offer ul { list-style: none; margin: 22px 0 30px; padding: 0; display: grid; gap: 12px; }
+.offer li { display: flex; gap: 10px; line-height: 1.4; }
+.offer li .ico { width: 18px; height: 18px; margin-top: 3px; color: var(--link); }
+.offer .btn { margin-top: auto; }
+.offer .btn .ico { width: 18px; height: 18px; }
+.oferta { display: none; }
+.tem-oferta .oferta-topo { display: inline-block; margin-bottom: 22px; padding: 9px 20px; border-radius: 999px; background: #e3ecfc; color: #174ba8; font-size: 16px; line-height: 1.35; text-decoration: none; transition: background-color .25s; }
+.oferta-topo:hover { background: #d3e1fa; }
+.tem-oferta .oferta-nota { display: block; margin: 0 0 28px; padding: 16px 22px; border-radius: 18px; background: #e3ecfc; color: #1d1d1f; }
+.oferta-nota strong { color: #174ba8; }
+.mats { margin-top: 16px; padding: 32px 30px; border-radius: 28px; background: var(--tile); }
+.mats-h h3 { font-size: 27px; } .mats-h p { color: #55555c; margin-top: 8px; }
+.mats ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 14px; }
+.mats li { position: relative; background: #fff; border-radius: 18px; padding: 20px; }
+.mats h4 { margin: 0; font-family: var(--title); font-size: 19px; letter-spacing: -.02em; line-height: 1.2; }
+.mats li p { color: #55555c; margin-top: 6px; font-size: 16px; }
+.sigla { display: inline-block; margin-bottom: 12px; padding: 3px 11px; border-radius: 999px; background: #e3ecfc; color: #174ba8; font-size: 14px; font-weight: 600; }
+@media (min-width: 800px) { .mats ul { grid-template-columns: repeat(3, 1fr); } }
+.not-do { display: flex; gap: 14px; margin-top: 16px; padding: 24px 28px; border-radius: 28px; background: #eef0f5; color: #55555c; }
+.not-do b { color: var(--text); font-weight: 600; }
+.not-do .ico { color: var(--warn); margin-top: 3px; }
+@media (min-width: 900px) { .offers { grid-template-columns: 1.2fr 1fr 1fr; } .offer { padding: 36px 30px; } }
+
+/* Sobre */
+.about { display: grid; gap: 32px; align-items: center; }
+.about img { width: 100%; border-radius: var(--r); aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 100%; }
+.about h2 { margin-bottom: 22px; }
+.about p + p { margin-top: 14px; }
+.about p { color: var(--muted); max-width: 34em; }
+.about strong { color: var(--text); font-weight: 600; }
+@media (min-width: 900px) { .about { grid-template-columns: 1fr 1fr; gap: 56px; } }
+
+/* Perguntas */
+.faq { max-width: none; padding-top: 10px; padding-bottom: 10px; background: var(--panel); box-shadow: none; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:first-child { border-top: 0; }
+.faq summary { list-style: none; cursor: pointer; padding: 20px 0; display: flex; justify-content: space-between; gap: 16px; align-items: center; font-size: 19px; font-weight: 600; letter-spacing: -.018em; line-height: 1.3; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .ico { color: var(--muted); transition: transform .2s; }
+.faq details[open] summary .ico { transform: rotate(45deg); }
+.faq details p { padding: 0 36px 24px 0; color: var(--muted); }
+.fb-line { margin-top: 28px; color: var(--muted); }
+
+/* Pedido */
+.contact { display: grid; gap: 48px; }
+.contact h3 { font-size: 21px; margin-bottom: 14px; }
+.contact ol { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 6px; }
+.direct { display: grid; gap: 14px; justify-items: start; margin-bottom: 36px; }
+.direct a:not(.btn) { overflow-wrap: anywhere; }
+.form-row { display: grid; gap: 0 14px; }
+.field { display: grid; gap: 7px; margin-bottom: 18px; align-content: start; }
+.field label { font-size: 15px; }
+.field small, .consent { font-size: 14px; color: var(--muted); }
+.input { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--field-line); background: var(--field); color: var(--text); font: inherit; font-size: 17px; }
+.input::placeholder { color: var(--muted); opacity: 1; }
+.input:focus { outline: 3px solid var(--btn-hover); outline-offset: 0; }
+select.input { appearance: none; -webkit-appearance: none; padding-right: 40px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23808594' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 18px; }
+textarea.input { min-height: 130px; resize: vertical; }
+.consent { margin: 0 0 18px; }
+.form .btn { width: 100%; }
+.status { margin-top: 12px; min-height: 1.5em; font-size: 15px; }
+.status.ok { color: var(--ok); } .status.warn { color: var(--warn); } .status.err { color: var(--err); }
+@media (min-width: 640px) { .form-row { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .contact { grid-template-columns: 1fr 1.6fr; gap: 56px; } }
+
+/* Rodapé */
+footer { border-top: 1px solid var(--line); padding: 32px 0 104px; font-size: 14px; color: var(--muted); }
+.foot { display: flex; flex-wrap: wrap; gap: 12px 26px; align-items: center; }
+.foot p { flex: 1 1 100%; }
+.foot a, .foot button { color: var(--muted); font-size: 14px; padding: 4px 0; }
+@media (min-width: 900px) { footer { padding-bottom: 32px; } .foot p { flex: 1 1 auto; } }
+
+/* Barra do telemóvel */
+.mbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--nav); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-top: 1px solid var(--line); visibility: hidden; transform: translateY(100%); transition: transform .25s, visibility .25s; }
+.mbar.show { transform: none; visibility: visible; }
+.mbar .btn { flex: 1; min-height: 46px; padding: 0 12px; font-size: 16px; }
+@media (min-width: 900px) { .mbar { display: none; } }
+
+/* Cookies */
+.cookie { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; max-width: 460px; padding: 18px 20px; border-radius: var(--r); background: var(--panel); border: 1px solid var(--line); box-shadow: 0 12px 40px rgba(0,0,0,.28); font-size: 14px; color: var(--muted); display: none; }
+.cookie.show { display: block; }
+.cookie-btns { display: flex; gap: 10px; margin-top: 14px; }
+.cookie-btns .btn { flex: 1; min-height: 44px; font-size: 15px; }
+
+/* Janelas */
+dialog { border: 0; border-radius: var(--r); background: var(--panel); color: var(--text); padding: 0; width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); }
+dialog::backdrop { background: rgba(0,0,0,.72); }
+.dlg-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(120,124,136,.28); cursor: pointer; display: grid; place-items: center; }
+.privacy-inner { padding: 36px 28px; font-size: 15px; color: var(--muted); }
+.privacy-inner h2 { color: var(--text); font-size: 28px; margin-bottom: 6px; padding-right: 48px; }
+.privacy-inner h3 { color: var(--text); font-size: 17px; letter-spacing: -.01em; margin: 24px 0 8px; }
+.privacy-inner ul { padding-left: 20px; }
+.gallery { width: min(1200px, calc(100vw - 24px)); background: #0a0a0f; color: #f5f7fb; }
+.g-stage { position: relative; display: grid; place-items: center; height: min(76dvh, 800px); }
+.g-stage img { max-width: 100%; max-height: min(76dvh, 800px); object-fit: contain; }
+.g-nav { position: absolute; top: 50%; margin-top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(60,64,76,.82); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.g-prev { left: 10px; } .g-next { right: 10px; }
+.gallery .dlg-close { background: rgba(60,64,76,.82); }
+.g-foot { display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px; font-size: 15px; }
+.review { width: min(480px, calc(100vw - 24px)); }
+.review form { padding: 32px 26px 26px; }
+.review h2 { font-size: 28px; margin-bottom: 8px; }
+.review form > p { color: var(--muted); margin-bottom: 18px; }
+.stars { display: flex; gap: 6px; margin: 0 0 16px; border: 0; padding: 0; }
+.stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.stars label { cursor: pointer; color: var(--field-line); }
+.stars label .ico { width: 34px; height: 34px; }
+.stars label.on { color: #f5b301; }
+.stars input:focus-visible + label { outline: 3px solid var(--btn-hover); border-radius: 6px; }
+
+/* Telemóvel: tudo mais pequeno e mais junto */
+@media (max-width: 599px) {
+  body { font-size: 16px; line-height: 1.45; }
+  .wrap { padding: 0 16px; }
+  .btn { min-height: 46px; font-size: 16px; padding: 0 20px; }
+  .hero { padding: 30px 0 22px; }
+  .tem-oferta .hero { padding-top: 18px; }
+  .tem-oferta .oferta-topo { margin-bottom: 16px; padding: 7px 16px; border-radius: 16px; font-size: 13.5px; }
+  .oferta-topo strong, .oferta-topo span { display: block; }
+  .tem-oferta .oferta-nota { margin-bottom: 20px; padding: 13px 16px; border-radius: 16px; font-size: 15px; }
+  .hero h1 { font-size: clamp(27px, 8vw, 32px); }
+  .lead, .sec-head p { font-size: 16px; }
+  .lead { margin-top: 12px; }
+  .cta { margin-top: 18px; gap: 4px 18px; }
+  .cta a:not(.btn) { padding: 10px 0; }
+  .hero-prod { max-width: 300px; margin-top: 0; }
+  figcaption, .cap { font-size: 13px; margin-top: 8px; }
+  .roda-btn { min-height: 40px; font-size: 14px; padding: 0 14px; }
+  .sec { padding: 40px 0; }
+  .sec h2 { font-size: 26px; }
+  .sec-head { margin-bottom: 20px; } .sec-head p { margin-top: 8px; } .label { margin-bottom: 4px; font-size: 15px; }
+  .tiles, .duo, .offers { gap: 10px; }
+  .tile { border-radius: 20px; padding: 20px 16px 14px; }
+  .tile-txt h3 { font-size: 20px; }
+  .tile .car { font-size: 14px; margin-top: 3px; }
+  .tile .d { font-size: 14.5px; line-height: 1.4; margin-top: 6px; }
+  .tile:not(.wide) { display: grid; grid-template-columns: 1fr 41%; align-items: center; gap: 8px; text-align: left; padding: 16px 8px 14px 16px; }
+  .tile > .shot { margin-top: 0; } .tile .cap { font-size: 12px; margin-top: 2px; }
+  .tile .pair { margin-top: 8px; } .tile > .shot.folha { margin-top: 14px; }
+  .shot.foto { aspect-ratio: 21 / 10; border-radius: 20px; }
+  .shot.foto .cap { left: 10px; bottom: 10px; padding: 4px 11px; font-size: 12.5px; }
+  .steps { gap: 0; background: #fff; border-radius: 20px; padding: 4px 18px; box-shadow: 0 12px 40px rgba(20,24,40,.06); }
+  .steps li { background: none; border-radius: 0; box-shadow: none; padding: 14px 0; }
+  .steps li + li { border-top: 1px solid var(--line); }
+  .steps b { font-size: 17px; margin-bottom: 3px; } .steps span { font-size: 15px; }
+  .offer, .mats { position: relative; padding: 20px 18px; border-radius: 20px; }
+  .offer .ico.big { position: absolute; right: 18px; top: 18px; width: 28px; height: 28px; margin: 0; }
+  .badge { font-size: 12.5px; padding: 3px 10px; margin-bottom: 8px; }
+  .offer h3, .mats-h h3 { font-size: 20px; }
+  .offer > p, .mats-h p { font-size: 15px; margin-top: 5px; }
+  .offer ul { margin: 12px 0 16px; gap: 6px; font-size: 15px; }
+  .offer .btn { min-height: 44px; font-size: 15px; }
+  .mats ul { margin-top: 14px; gap: 8px; }
+  .mats li { padding: 12px 14px; border-radius: 14px; } .mats h4 { font-size: 16px; padding-right: 56px; } .mats li p { font-size: 14.5px; margin-top: 3px; }
+  .sigla { position: absolute; right: 12px; top: 11px; margin: 0; font-size: 12.5px; padding: 2px 9px; }
+  .not-do { margin-top: 10px; padding: 16px; border-radius: 20px; font-size: 14.5px; gap: 10px; } .mats { margin-top: 10px; }
+  .caixa { padding: 18px 16px; border-radius: 20px; }
+  .about { gap: 18px; } .about img { aspect-ratio: 16 / 9; border-radius: 14px; } .about h2 { margin-bottom: 10px; } .about p { font-size: 15.5px; } .about p + p { margin-top: 9px; }
+  .faq { padding-top: 4px; padding-bottom: 4px; } .faq summary { font-size: 16px; padding: 14px 0; } .faq details p { font-size: 15px; padding: 0 20px 16px 0; }
+  .fb-line { margin-top: 16px; font-size: 15px; }
+  .contact { gap: 20px; } .contact h3 { font-size: 17px; margin-bottom: 6px; } .contact ol { font-size: 15px; gap: 3px; } .direct { gap: 8px; margin-bottom: 18px; }
+  .field { gap: 5px; margin-bottom: 12px; } .field label { font-size: 14px; } .input { font-size: 16px; padding: 10px 12px; } textarea.input { min-height: 96px; }
+  .consent { font-size: 13px; margin-bottom: 12px; }
+  .mbar { padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); } .mbar .btn { min-height: 44px; font-size: 15px; }
+  .drawer a { font-size: 20px; padding: 9px 0; }
+  .cookie { padding: 14px 16px; font-size: 13.5px; }
+  footer { padding: 22px 0 88px; }
+}
+
+/* Movimento: curto e suave; desligado para quem pede menos movimento */
+.btn { transition: background-color .25s, transform .25s, box-shadow .25s; }
+.btn:active { transform: scale(.97); }
+.btn .ico { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.shot img, .offer, .tile, .steps li { transition: transform .6s cubic-bezier(.2,.7,.2,1), box-shadow .6s; }
+.nav { transition: box-shadow .3s; }
+.nav.solta { box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+.nav-links a, .foot a, .foot button { transition: color .2s; }
+.input { transition: border-color .2s; }
+@media (hover: hover) {
+  .shot:hover img { transform: scale(1.05); }
+  .shot.folha:hover img { transform: scale(1.02); }
+  .tile:hover { box-shadow: 0 20px 50px rgba(20,24,40,.1); }
+  .steps li:hover { transform: translateY(-4px); }
+  .offer:hover { transform: translateY(-5px); box-shadow: 0 18px 44px rgba(20,24,40,.1); }
+  .offer .btn:hover .ico { transform: translateX(4px); }
+  .nav-links a:hover { color: var(--link); text-decoration: none; }
+}
+@keyframes sobe { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes chega { from { transform: translateY(18px); } to { transform: none; } }
+@keyframes surge { from { opacity: 0; } to { opacity: 1; } }
+@keyframes abre { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+.hero h1, .hero .lead, .hero .cta, .hero-fig { animation: chega .8s cubic-bezier(.2,.7,.2,1) both; }
+.hero .lead { animation-delay: .08s; } .hero .cta { animation-delay: .16s; } .hero-fig { animation-delay: .2s; animation-duration: 1.1s; }
+.faq details[open] p { animation: sobe .35s ease-out; }
+.drawer.open { animation: surge .25s ease-out; }
+.cookie.show { animation: sobe .5s cubic-bezier(.2,.7,.2,1); }
+dialog[open] { animation: abre .3s cubic-bezier(.2,.7,.2,1); }
+dialog[open]::backdrop { animation: surge .3s ease-out; }
+.rv { opacity: 0; transform: translateY(22px); }
+.rv.vai { opacity: 1; transform: none; transition: opacity .7s ease-out, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+<script>
+// Oferta de arranque: desaparece sozinha depois desta data. Se os 3 lugares acabarem antes, apagar esta linha.
+if (new Date() < new Date('2027-02-01T00:00:00Z')) document.documentElement.classList.add('tem-oferta');
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 0 1 2.2 12C2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9a9.7 9.7 0 0 1 2.9 6.9c0 5.4-4.4 9.8-9.8 9.8zm8.4-18.2A11.8 11.8 0 0 0 12 .1C5.5.1.2 5.4.2 11.9c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.7c1.7.9 3.7 1.4 5.6 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.4-8.3z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2.8 20 7v10l-8 4.2L4 17V7z"/><path d="M4 7l8 4.2L20 7M12 11.2v10"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M4 3h16v4H4zM6 7v4M18 7v4"/><rect x="3" y="11" width="18" height="9" rx="1.5"/><path d="M9 15h6M12 11v4"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 16.5 16.5 3 21 7.5 7.5 21z"/><path d="m7 12.5 2 2M10 9.5l2 2M13 6.5l2 2"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></symbol><symbol id="i-roda" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.2"/><path d="M20 5v6h-6"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z" fill="currentColor"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#topo" class="logo" aria-label="AXIS"><img src="../img/logo-escuro.png" width="309" height="103" alt=""></a>
+    <ul class="nav-links">
+      <li><a href="#trabalhos">Work</a></li>
+      <li><a href="#como-funciona">How it works</a></li>
+      <li><a href="#o-que-faco">What I do</a></li>
+      <li><a href="#sobre">About</a></li>
+      <li><a href="#perguntas">Questions</a></li>
+    </ul>
+    <div class="nav-right">
+      <a class="lang" href="../" hreflang="pt" lang="pt" aria-label="Mudar para português">PT</a>
+      <a class="btn" href="#pedido">Get a quote</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="Menu">
+    <a href="#trabalhos">Work</a>
+    <a href="#como-funciona">How it works</a>
+    <a href="#o-que-faco">What I do</a>
+    <a href="#sobre">About</a>
+    <a href="#perguntas">Questions</a>
+    <a href="#pedido">Get a quote</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="hero" id="topo">
+  <div class="wrap">
+    <a class="oferta oferta-topo" href="#pedido"><strong>30% off for the first 3 clients</strong> <span>until 31 January, in exchange for a testimonial</span></a>
+    <h1><span>The part your car is missing,</span> <span>designed and 3D printed.</span></h1>
+    <p class="lead">You send photos and measurements. I recreate the part, print it and deliver it ready to fit. If you prefer, I can send just the files. Mostly for classic car interiors.</p>
+    <div class="cta">
+      <a class="btn" href="https://wa.me/351966817502?text=Hi%21%20I%20need%20a%20part%20for%20my%20car.%0A%0ACar%20and%20year%3A%20%0APart%3A%20%0AMeasurements%20(mm)%3A%20%0A%0APhotos%20coming%20next." target="_blank" rel="noopener"><svg class="ico fill" aria-hidden="true"><use href="#i-wa"/></svg><span>Send a photo on WhatsApp</span></a>
+      <a href="#pedido">Fill in the form</a>
+    </div>
+    <figure class="hero-fig hero-prod">
+      <div class="roda" id="roda" aria-label="Rotate the part">
+        <img src="../img/manivela-inicio.webp" width="1400" height="1050" fetchpriority="high" alt="3D model of a window crank">
+      </div>
+      <button type="button" class="roda-btn" id="roda-btn" hidden><svg class="ico" aria-hidden="true"><use href="#i-roda"/></svg><span id="roda-txt">Rotate the part</span></button>
+      <figcaption>3D model of the window crank from my 1989 Renault 5.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="trabalhos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Parts from real cars.</h2>
+      <p>These are my own projects, made to learn and to show how I work.</p>
+    </div>
+
+    <div class="tiles">
+      <article class="tile wide">
+        <div class="tile-txt"><h3>Ashtray between the seats</h3><p class="car">Toyota Hilux, 1988</p><p class="d">The lid is loose and rattles on the road. I recreated the body, lid and pin in 3D. In the model, the lid opens 85° without hitting anything.</p></div>
+        <div class="pair">
+          <button class="shot" type="button" data-gallery="hilux" data-i="0"><img src="../img/hilux-original.webp" width="1200" height="900" loading="lazy" alt="Original ashtray from a 1988 Toyota Hilux"><span class="cap">Original part</span></button>
+          <button class="shot" type="button" data-gallery="hilux" data-i="1"><img src="../img/hilux-solto.webp" width="1200" height="900" loading="lazy" alt="3D model of the Hilux ashtray with the lid open"><span class="cap">3D model</span></button>
+        </div>
+      </article>
+
+      <article class="duo">
+        <div class="tile">
+          <div class="tile-txt"><h3>Window crank</h3><p class="car">Renault 5, 1989</p><p class="d">I measured the original and modelled the four parts it's made of, with the knob turning freely on its pin. It is 104.5 mm long and has a full technical drawing.</p></div>
+          <button class="shot" type="button" data-gallery="manivela" data-i="1"><img src="../img/manivela-solta.webp" width="1200" height="900" loading="lazy" alt="3D model of the window crank"><span class="cap">3D model</span></button>
+        </div>
+        <button class="shot foto" type="button" data-gallery="manivela" data-i="0"><img src="../img/manivela-medir.webp" width="1020" height="660" loading="lazy" alt="Renault 5 window crank being measured with calipers"><span class="cap">Original part, measured with calipers</span></button>
+      </article>
+
+      <article class="duo troca">
+        <div class="tile">
+          <div class="tile-txt"><h3>Tablet mount</h3><p class="car">Renault 5, 1989</p><p class="d">Designed to go into the dashboard ashtray opening.</p></div>
+          <button class="shot" type="button" data-gallery="suporte" data-i="1"><img src="../img/suporte-solto.webp" width="1200" height="900" loading="lazy" alt="3D model of the tablet mount for the Renault 5"><span class="cap">3D model</span></button>
+        </div>
+        <button class="shot foto" type="button" data-gallery="suporte" data-i="0"><img src="../img/suporte-foto.webp" width="1080" height="1000" loading="lazy" alt="Opening in the Renault 5 dashboard with the ashtray removed"><span class="cap">The opening, with the ashtray out</span></button>
+      </article>
+
+      <article class="tile">
+        <div class="tile-txt"><h3>Drawer in place of the radio</h3><p class="car">Renault 5, 1989</p><p class="d">Designed to clip into the 182 × 53.5 mm opening, without screws.</p></div>
+        <button class="shot" type="button" data-gallery="gaveta" data-i="0"><img src="../img/gaveta-solta.webp" width="1200" height="900" loading="lazy" alt="3D model of the drawer for the radio opening"><span class="cap">3D model</span></button>
+      </article>
+      <article class="tile">
+        <div class="tile-txt"><h3>Armrest covers</h3><p class="car">Mercedes E220 (W211)</p><p class="d">A pair, one mirrored from the other, at 47 × 54 × 10 mm with three clips each.</p></div>
+        <button class="shot" type="button" data-gallery="tampas" data-i="0"><img src="../img/tampas-soltas.webp" width="1200" height="900" loading="lazy" alt="3D model of the two covers and their clip side"><span class="cap">3D model, front and clip side</span></button>
+      </article>
+
+      <article class="tile wide">
+        <div class="tile-txt"><h3>I also draw by hand</h3><p class="d">Sectioned assembly of a connecting rod at 1:1 scale, with a 10-part list and materials. It is coursework, on an A3 sheet.</p></div>
+        <button class="shot folha" type="button" data-gallery="biela" data-i="0"><img src="../img/biela-desenho.webp" width="1800" height="1278" loading="lazy" alt="Assembly drawing of a connecting rod, drawn by hand"></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How it works</h2>
+      <p>You don't need to know anything about CAD. The part, or the place where it goes, and a ruler are enough.</p>
+    </div>
+    <ol class="steps">
+      <li><b>1. You send photos</b><span>Several angles, the main measurements, the car and its year.</span></li>
+      <li><b>2. You get the price</b><span>A fixed price and a date before I start. If the part is still sold for less, I'll tell you.</span></li>
+      <li><b>3. You approve the model</b><span>I show you the part in 3D images and we adjust whatever is needed. I only print once you say yes.</span></li>
+      <li><b>4. You get the part</b><span>I print it, check the dimensions and deliver it by hand or by post. The files can come with it.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="o-que-faco">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="label">What I do</span>
+      <h2>Pick what you need.</h2>
+      <p>The simplest option is getting the finished part. If you'd rather print or make it elsewhere, I can send just the files.</p>
+    </div>
+    <div class="offers">
+      <article class="offer main">
+        <span class="badge">Recommended</span>
+        <svg class="ico big" aria-hidden="true"><use href="#i-print"/></svg>
+        <h3>Finished part</h3>
+        <p>I model and print the part, check the dimensions and deliver it ready to fit.</p>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Modelled from your photos and measurements</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>3D printed in PETG, TPU or PLA, in the colour you choose</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>One adjustment included if the fit isn't perfect</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Delivered by hand or by post</span></li>
+        </ul>
+        <a class="btn" href="#pedido" data-pedido="Peça pronta"><span>Choose this option</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="offer">
+        <svg class="ico big" aria-hidden="true"><use href="#i-cube"/></svg>
+        <h3>3D file only</h3>
+        <p>For those who already have a printer or want to take the part to a workshop or printing service.</p>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>STEP for CAD and STL for printing</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Reverse engineering of existing parts</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>3D images for you to approve</span></li>
+        </ul>
+        <a class="btn quiet" href="#pedido" data-pedido="Só o ficheiro 3D"><span>Choose this option</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="offer">
+        <svg class="ico big" aria-hidden="true"><use href="#i-ruler"/></svg>
+        <h3>Technical drawing</h3>
+        <p>A dimensioned drawing to standard, by hand or in CAD, to take to a workshop or machinist.</p>
+        <ul>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Views, sections and traditional dimensioning</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>ISO 2768 general tolerances</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>A4 or A3 PDF</span></li>
+        </ul>
+        <a class="btn quiet" href="#pedido" data-pedido="Desenho técnico"><span>Choose this option</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+    <div class="mats">
+      <div class="mats-h"><h3>Which material for your part?</h3><p>We agree the material and colour in the quote. Need something else? Ask me.</p></div>
+      <ul>
+        <li><span class="sigla">PETG</span><h4>Rigid, for the interior</h4><p>Covers, grilles, boxes and mounts. It handles heat better than PLA.</p></li>
+        <li><span class="sigla">TPU</span><h4>Flexible</h4><p>Bump stops, grommets and guards that need to bend.</p></li>
+        <li><span class="sigla">PLA</span><h4>Prototype or decoration</h4><p>To test the shape before the final part. It can warp in a car left in the sun.</p></li>
+      </ul>
+    </div>
+    <div class="not-do"><svg class="ico" aria-hidden="true"><use href="#i-alert"/></svg><p><b>What I don't do:</b> safety parts (brakes, steering, suspension, seat belts, structures), parts exposed to high temperatures, such as those in the engine bay, and certified structural calculations. If your request is one of these, I'll tell you straight away.</p></div>
+  </div>
+</section>
+
+<section class="sec alt" id="sobre">
+  <div class="wrap"><div class="about caixa">
+    <img src="../img/renault5.webp" width="1016" height="870" loading="lazy" alt="My 1989 Renault 5 Campus">
+    <div>
+      <h2>You always talk to me.</h2>
+      <p><strong>I'm a Mechanical Engineering student</strong> and I own two cars from the 80s: a 1989 Renault 5 and a 1988 Toyota Hilux. Most of the parts you see here are theirs.</p>
+      <p>AXIS is my freelance project. I'm the one who looks at your photos, makes the model, prints the part and answers your questions, from first contact to delivery.</p>
+      <p>We agree the date before I start, with classes and exams already taken into account.</p>
+      <p><a href="https://www.instagram.com/axis__engineering/" target="_blank" rel="noopener">See AXIS on Instagram</a></p>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" id="perguntas">
+  <div class="wrap">
+    <div class="sec-head"><h2>Questions</h2></div>
+    <div class="faq caixa">
+      <details><summary><span>How much does it cost?</span><svg class="ico"><use href="#i-plus"/></svg></summary><p>It depends on size and complexity. The price covers the modelling, the material and the printing. Send photos and measurements and I'll reply with a fixed price, no strings attached.</p></details>
+      <details><summary><span>What measurements do I need to send?</span><svg class="ico"><use href="#i-plus"/></svg></summary><p>Length, width, height and where any holes or clips are. Calipers help, but a ruler is enough to start. Photos with a ruler against the part are great. If a measurement is missing, I'll ask.</p></details>
+      <details><summary><span>Do you make the part or just the file?</span><svg class="ico"><use href="#i-plus"/></svg></summary><p>Both. Usually I model it, print it and deliver the part ready to fit. If you already have a printer or a workshop you trust, I'll send just the files.</p></details>
+      <details><summary><span>What material do you print in?</span><svg class="ico"><use href="#i-plus"/></svg></summary><p>PETG, TPU or PLA. PETG is the usual choice for car interiors, TPU is for flexible parts and PLA for prototypes. We agree the colour in the quote. The printer makes parts up to about 25 cm, and larger ones can be split into sections.</p></details>
+      <details><summary><span>What if it doesn't fit?</span><svg class="ico"><use href="#i-plus"/></svg></summary><p>One adjustment is included. Tell me where it catches or where there's a gap, and I'll correct the model and print it again.</p></details>
+      <details><summary><span>How long does it take?</span><svg class="ico"><use href="#i-plus"/></svg></summary><p>The date is agreed in the quote, before you accept. It depends on the part and the time of year: during classes and exams it may take longer.</p></details>
+      <details><summary><span>Do you only work with cars?</span><svg class="ico"><use href="#i-plus"/></svg></summary><p>They're what I enjoy most, but no. Brackets, covers, adapters and appliance parts are fine too, as long as they aren't safety parts.</p></details>
+    </div>
+    <p class="fb-line"><span>Have I made a part for you?</span> <button type="button" class="linkish" id="open-review">Tell me how it went</button></p>
+  </div>
+</section>
+
+<section class="sec alt" id="pedido">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Which part are you missing?</h2>
+      <p>I usually reply within 24 hours, with a question or the price. No strings attached.</p>
+    </div>
+    <p class="oferta oferta-nota"><strong>Launch offer.</strong> <span>The first 3 clients until 31 January get 30% off. In return, I ask for an honest testimonial I can publish here.</span></p>
+    <div class="contact">
+      <div>
+        <div class="direct">
+          <a class="btn" href="https://wa.me/351966817502?text=Hi%21%20I%20need%20a%20part%20for%20my%20car.%0A%0ACar%20and%20year%3A%20%0APart%3A%20%0AMeasurements%20(mm)%3A%20%0A%0APhotos%20coming%20next." target="_blank" rel="noopener"><svg class="ico fill" aria-hidden="true"><use href="#i-wa"/></svg><span>Send a photo on WhatsApp</span></a>
+          <a href="mailto:AXISEngenharia2026@outlook.com">AXISEngenharia2026@outlook.com</a>
+        </div>
+        <h3>What helps</h3>
+        <ol>
+          <li>Car, model and year.</li>
+          <li>2 to 4 photos of the part, or where it goes, on WhatsApp.</li>
+          <li>The main measurements, in millimetres.</li>
+        </ol>
+      </div>
+      <form class="form caixa" id="project-form" action="https://formspree.io/f/mwvagllk" method="POST">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <div class="form-row">
+          <div class="field"><label for="f-nome">Name</label><input id="f-nome" type="text" name="nome" class="input" autocomplete="name" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" class="input" autocomplete="email" required></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="f-projeto">Car and year</label><input id="f-projeto" type="text" name="projeto" class="input" required placeholder="Renault 5, 1989"></div>
+          <div class="field"><label for="f-tipo">What you want</label>
+            <select id="f-tipo" name="opcao" class="input">
+              <option value="Peça pronta">Finished part</option>
+              <option value="Só o ficheiro 3D">3D file only</option>
+              <option value="Desenho técnico">Technical drawing</option>
+              <option value="Ainda não sei">Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="f-det">Which part is it and what's wrong with it?</label><textarea id="f-det" name="detalhes" class="input" required placeholder="The ashtray lid broke at one clip. It's about 120 × 45 mm."></textarea></div>
+        <p class="consent">I only use this data to reply to your request, as explained in the <a href="#privacidade" class="open-privacy">privacy policy</a>.</p>
+        <button type="submit" class="btn" id="submit-btn"><span>Send request</span></button>
+        <p class="status" id="project-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>© 2026 AXIS. <span>A Mechanical Engineering student's project.</span></p>
+    <a href="https://www.instagram.com/axis__engineering/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://linktr.ee/AXISen" target="_blank" rel="noopener">All links</a>
+    <a href="#privacidade" class="open-privacy">Privacy</a>
+    <button type="button" class="linkish" id="cookie-settings">Cookies</button>
+  </div>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn" href="https://wa.me/351966817502?text=Hi%21%20I%20need%20a%20part%20for%20my%20car.%0A%0ACar%20and%20year%3A%20%0APart%3A%20%0AMeasurements%20(mm)%3A%20%0A%0APhotos%20coming%20next." target="_blank" rel="noopener"><svg class="ico fill" aria-hidden="true"><use href="#i-wa"/></svg><span>Send a photo</span></a>
+  <a class="btn quiet" href="#pedido">Form</a>
+</div>
+
+<div class="cookie" id="cookie-banner" role="region" aria-label="Cookies">
+  <p>May I use analytics cookies (Google Analytics, Microsoft Clarity and Metricool) to understand how the site is used? They are only turned on if you accept. <a href="#privacidade" class="open-privacy">Learn more</a></p>
+  <div class="cookie-btns">
+    <button type="button" class="btn quiet" id="cookie-reject">Decline</button>
+    <button type="button" class="btn quiet" id="cookie-accept">Accept</button>
+  </div>
+</div>
+
+<dialog id="privacy-dialog" aria-labelledby="privacy-title">
+<button type="button" class="dlg-close" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+<div class="privacy-inner">
+<h2 id="privacy-title">Privacy policy</h2>
+<p class="privacy-updated">Last updated: December 2026</p>
+<h3>Who is responsible for your data</h3>
+<p>The controller of the data collected on this site is AXIS (Portugal), the individual project of a Mechanical Engineering student. For any privacy question, write to <a href="mailto:AXISEngenharia2026@outlook.com">AXISEngenharia2026@outlook.com</a>.</p>
+<h3>What is collected</h3>
+<ul>
+<li>Quote requests: name, email, car and year, type of request and description.</li>
+<li>Feedback: the comment and rating you send.</li>
+<li>Email or WhatsApp contacts: the information and photos you share in those conversations.</li>
+<li>Shipping: the delivery address, only if you ask for delivery by post.</li>
+<li>Visit statistics (Google Analytics): pages viewed, device type and approximate origin, only if you accept analytics cookies.</li>
+<li>Site usage (Microsoft Clarity): a recording of the visit, with clicks, mouse movement, scrolling and time on page, and heatmaps. What you type in form fields is masked. Only if you accept analytics cookies.</li>
+<li>Visit statistics (Metricool): visits, pages viewed and traffic source, in aggregate, only if you accept analytics cookies.</li>
+</ul>
+<h3>How it is used</h3>
+<p>To answer your request, prepare quotes and carry out the projects you entrust to AXIS, on the basis of pre-contractual steps and performance of a contract. Visit statistics are used only to improve the site and depend on your consent, which you can withdraw at any time.</p>
+<h3>Who it is shared with</h3>
+<p>AXIS never sells data. It uses third-party services that process it on its behalf: Formspree (form delivery), GitHub (site hosting), Google, Microsoft and Metricool (statistics, only with consent). If you ask for shipping, the postal service or courier receives your name and delivery address. Some of these services may process data outside the European Union under the safeguards provided by the GDPR.</p>
+<h3>How long it is kept</h3>
+<p>Requests that don't go ahead are deleted after 12 months. Data from completed projects is kept for as long as the project requires and for the periods required by law, including tax law.</p>
+<h3>Your rights</h3>
+<p>You can request access, rectification, erasure, restriction or portability of your data, object to processing and withdraw consent, using the email above. You also have the right to lodge a complaint with the Portuguese data protection authority (<a href="https://www.cnpd.pt" target="_blank" rel="noopener">cnpd.pt</a>).</p>
+<h3>Cookies</h3>
+<p>The site only uses Google Analytics, Microsoft Clarity and Metricool cookies, and only after you accept them. You can change your choice under "Cookie preferences" in the footer.</p>
+</div>
+</dialog>
+
+<dialog class="gallery" id="gallery" aria-label="Images">
+  <button type="button" class="dlg-close" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+  <div class="g-stage"><img id="g-img" alt=""><button type="button" class="g-nav g-prev" id="g-prev" aria-label="Previous image"><svg class="ico"><use href="#i-left"/></svg></button><button type="button" class="g-nav g-next" id="g-next" aria-label="Next image"><svg class="ico"><use href="#i-right"/></svg></button></div>
+  <div class="g-foot"><span id="g-cap"></span><span id="g-count"></span></div>
+</dialog>
+
+<dialog class="review" id="review-dialog" aria-labelledby="review-title">
+  <button type="button" class="dlg-close" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+  <form id="review-form" action="https://formspree.io/f/mgorgaqd" method="POST">
+    <h2 id="review-title">How did it go?</h2>
+    <p>Your feedback helps me improve. I only publish testimonials with permission.</p>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <fieldset class="stars" id="stars"><legend class="sr-only">Rating</legend></fieldset>
+    <div class="field"><label for="r-com">Comment</label><textarea id="r-com" class="input" name="comentario" rows="4" required></textarea></div>
+    <button type="submit" class="btn" id="review-submit-btn" style="width:100%"><span>Send feedback</span></button>
+    <p class="status" id="review-status" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+
+<script>
+(function () {
+'use strict';
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+// ===== Mensagens =====
+var MSG = {
+  pt: { load: "A carregar…", sending: "A enviar…", sent: "Enviado", error: "Erro", ok: "Pedido recebido. Se tiveres fotos, manda-as por WhatsApp. Normalmente respondo em 24 horas.", okRev: "Obrigado pela tua opinião.", err: "Não foi possível enviar. Tenta de novo ou fala comigo pelo WhatsApp.", stars: "Escolhe de 1 a 5 estrelas.", menuOpen: "Abrir menu", menuClose: "Fechar menu" },
+  en: { load: "Loading…", sending: "Sending…", sent: "Sent", error: "Error", ok: "Request received. If you have photos, send them on WhatsApp. I usually reply within 24 hours.", okRev: "Thanks for your feedback.", err: "Couldn't send. Try again or message me on WhatsApp.", stars: "Pick 1 to 5 stars.", menuOpen: "Open menu", menuClose: "Close menu" }
+};
+var lang = document.documentElement.lang === 'en' ? 'en' : 'pt';
+
+// ===== Navegação =====
+var mbar = $('#mbar'), menuBtn = $('#menu-btn'), drawer = $('#drawer');
+function onScroll() {
+  var p = $('#pedido').getBoundingClientRect();
+  $('.nav').classList.toggle('solta', window.scrollY > 8);
+  mbar.classList.toggle('show', window.scrollY > 500 && !(p.top < window.innerHeight && p.bottom > 0));
+}
+window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+function setMenu(open) {
+  drawer.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  menuBtn.setAttribute('aria-label', open ? MSG[lang].menuClose : MSG[lang].menuOpen);
+}
+menuBtn.addEventListener('click', function () { setMenu(!drawer.classList.contains('open')); });
+$$('a', drawer).forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+// ===== Aparecer ao descer a página (sem JavaScript, tudo está visível) =====
+var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!calmo && 'IntersectionObserver' in window) {
+  var ver = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+      var el = e.target; ver.unobserve(el); el.classList.add('vai');
+      setTimeout(function () { el.classList.remove('rv', 'vai'); el.style.removeProperty('--d'); }, 1200);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  $$('.sec-head, .tile, .shot.foto, .steps li, .offer, .mats, .not-do, .about, .faq, .contact > *').forEach(function (el) {
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    var n = Array.prototype.indexOf.call(el.parentNode.children, el);
+    el.style.setProperty('--d', Math.min(n, 3) * 0.08 + 's');
+    el.classList.add('rv'); ver.observe(el);
+  });
+}
+
+// Botões "Pedir…" escolhem a opção no formulário
+$$('[data-pedido]').forEach(function (a) { a.addEventListener('click', function () { $('#f-tipo').value = a.dataset.pedido; }); });
+
+// ===== Peça que roda: 36 imagens, carregadas só quando alguém lhe toca =====
+(function () {
+  var el = $('#roda'), foto = $('img', el), btn = $('#roda-btn'), txt = $('#roda-txt'), nome = txt.textContent;
+  var N = 36, pasta = foto.getAttribute('src').replace('manivela-inicio.webp', 'roda/'), quadros = [], pos = 0, estado = 0, tela, ctx, fila = [], anim = 0;
+  function desenha() {
+    if (estado !== 2) return;
+    var i = ((Math.round(pos) % N) + N) % N;
+    ctx.clearRect(0, 0, tela.width, tela.height); ctx.drawImage(quadros[i], 0, 0);
+    el.setAttribute('aria-valuenow', Math.round(i * 360 / N));
+  }
+  function carrega(fim) {
+    if (fim) fila.push(fim);
+    if (estado === 2) { fila.splice(0).forEach(function (f) { f(); }); return; }
+    if (estado === 1) return;
+    estado = 1; txt.textContent = MSG[lang].load;
+    var espera = [];
+    for (var i = 0; i < N; i++) espera.push(new Promise(function (ok, mal) {
+      var q = new Image(); q.onload = function () { ok(q); }; q.onerror = mal; q.src = pasta + (i < 10 ? '0' : '') + i + '.webp';
+    }));
+    Promise.all(espera).then(function (qs) {
+      quadros = qs; tela = document.createElement('canvas'); tela.width = qs[0].naturalWidth; tela.height = qs[0].naturalHeight; tela.setAttribute('aria-hidden', 'true');
+      ctx = tela.getContext('2d'); el.appendChild(tela); estado = 2; txt.textContent = nome; desenha(); el.classList.add('pronta');
+      fila.splice(0).forEach(function (f) { f(); });
+    }).catch(function () { estado = 0; fila = []; txt.textContent = nome; });
+  }
+  function para() { cancelAnimationFrame(anim); }
+  function volta() {
+    para();
+    if (calmo) { pos += 3; desenha(); return; }
+    var de = pos, t0 = null;
+    anim = requestAnimationFrame(function passo(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min((t - t0) / 2600, 1), s = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      pos = de + N * s; desenha(); if (k < 1) anim = requestAnimationFrame(passo);
+    });
+  }
+  btn.hidden = false;
+  el.setAttribute('role', 'slider'); el.tabIndex = 0;
+  el.setAttribute('aria-valuemin', 0); el.setAttribute('aria-valuemax', 360); el.setAttribute('aria-valuenow', 0);
+  btn.addEventListener('click', function () { carrega(volta); });
+  el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') carrega(); });
+  var x0 = null, p0 = 0, vel = 0, ux = 0;
+  el.addEventListener('pointerdown', function (e) { if (e.button) return; para(); carrega(); x0 = ux = e.clientX; p0 = pos; vel = 0; el.setPointerCapture(e.pointerId); el.classList.add('presa'); });
+  el.addEventListener('pointermove', function (e) { if (x0 === null) return; vel = (e.clientX - ux) / el.clientWidth * N; ux = e.clientX; pos = p0 + (e.clientX - x0) / el.clientWidth * N; desenha(); });
+  function larga() {
+    if (x0 === null) return; x0 = null; el.classList.remove('presa');
+    if (calmo || Math.abs(vel) < .15) return;
+    anim = requestAnimationFrame(function passo() { pos += vel; vel *= .93; desenha(); if (Math.abs(vel) > .04) anim = requestAnimationFrame(passo); });
+  }
+  el.addEventListener('pointerup', larga); el.addEventListener('pointercancel', larga);
+  el.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); para(); carrega(function () { pos += d; desenha(); }); });
+})();
+
+// ===== Diálogos =====
+function openDlg(d) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+$$('dialog').forEach(function (d) {
+  $$('[data-close]', d).forEach(function (b) { b.addEventListener('click', function () { d.close(); }); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+});
+var privacy = $('#privacy-dialog');
+function openPrivacy(e) { if (e) e.preventDefault(); $('#cookie-banner').classList.remove('show'); openDlg(privacy); }
+function bindPrivacyLinks() { $$('.open-privacy').forEach(function (a) { a.onclick = openPrivacy; }); }
+bindPrivacyLinks();
+if (location.hash === '#privacidade') openPrivacy();
+
+// ===== Galeria: ficheiro, legenda PT, legenda EN =====
+var GAL = {
+  hilux: [
+    ['../img/hilux-foto.webp', 'Peça original da Hilux', 'Original Hilux part'],
+    ['../img/hilux-modelo.webp', 'Modelo 3D (render)', '3D model (render)']
+  ],
+  manivela: [
+    ['../img/manivela-medir.webp', 'A original, medida à craveira', 'The original, measured with calipers'],
+    ['../img/manivela-modelo.webp', 'Modelo 3D (render)', '3D model (render)'],
+    ['../img/manivela-foto.webp', 'A original na porta do Renault 5', 'The original on the Renault 5 door'],
+    ['../img/manivela-desenho.webp', 'Desenho técnico AXIS-004', 'Technical drawing AXIS-004']
+  ],
+  tampas: [
+    ['../img/tampas-modelo.webp', 'Modelo 3D (render)', '3D model (render)']
+  ],
+  suporte: [
+    ['../img/suporte-foto.webp', 'A abertura depois de tirar o cinzeiro', 'The opening once the ashtray is out'],
+    ['../img/suporte-modelo.webp', 'Modelo 3D (render)', '3D model (render)'],
+    ['../img/suporte-montagem.webp', 'Montagem simulada: render sobre fotografia', 'Simulated fit: render over a photo']
+  ],
+  gaveta: [
+    ['../img/gaveta-modelo.webp', 'Modelo 3D', '3D model'],
+    ['../img/gaveta-medir.webp', 'A abertura do rádio, medida à craveira', 'The radio opening, measured with calipers'],
+    ['../img/gaveta-desenho.webp', 'Desenho técnico AXIS-003', 'Technical drawing AXIS-003']
+  ],
+  biela: [['../img/biela-desenho.webp', 'Desenho de conjunto de uma biela, à mão', 'Connecting rod assembly, drawn by hand']]
+};
+var gal = $('#gallery'), gImg = $('#g-img'), cur = [], gi = 0;
+function showG(i) {
+  gi = (i + cur.length) % cur.length;
+  if (!calmo && gImg.animate) gImg.animate([{ opacity: 0, transform: 'scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' });
+  gImg.src = cur[gi][0]; gImg.alt = cur[gi][lang === 'en' ? 2 : 1];
+  $('#g-cap').textContent = gImg.alt; $('#g-count').textContent = (gi + 1) + ' / ' + cur.length;
+  var multi = cur.length > 1; $('#g-prev').hidden = !multi; $('#g-next').hidden = !multi;
+}
+$$('[data-gallery]').forEach(function (b) { b.addEventListener('click', function () { cur = GAL[b.dataset.gallery]; showG(+b.dataset.i || 0); openDlg(gal); }); });
+$('#g-prev').addEventListener('click', function () { showG(gi - 1); });
+$('#g-next').addEventListener('click', function () { showG(gi + 1); });
+gal.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') showG(gi - 1); if (e.key === 'ArrowRight') showG(gi + 1); });
+var tx = null;
+gal.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+gal.addEventListener('touchend', function (e) { if (tx == null) return; var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) showG(gi + (dx < 0 ? 1 : -1)); tx = null; });
+
+// ===== Feedback (estrelas) =====
+var stars = $('#stars');
+for (var s = 1; s <= 5; s++) {
+  stars.insertAdjacentHTML('beforeend', '<input type="radio" name="estrelas" id="st' + s + '" value="' + s + '"><label for="st' + s + '"><span class="sr-only">' + s + '</span><svg class="ico fill"><use href="#i-star"/></svg></label>');
+}
+function paintStars(n) { $$('label', stars).forEach(function (l, i) { l.classList.toggle('on', i < n); }); }
+$$('input', stars).forEach(function (r) { r.addEventListener('change', function () { paintStars(+r.value); }); });
+$('#open-review').addEventListener('click', function () { openDlg($('#review-dialog')); });
+
+// ===== Formulários (Formspree) =====
+function handleForm(formId, btnId, statusId) {
+  var form = document.getElementById(formId), btn = document.getElementById(btnId), status = document.getElementById(statusId);
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = MSG[lang];
+    if (formId === 'review-form' && !form.querySelector('input[name="estrelas"]:checked')) { status.textContent = m.stars; status.className = 'status warn'; return; }
+    var label = btn.querySelector('span'), orig = label.textContent;
+    var say = function (msg, kind) { status.textContent = msg; status.className = 'status ' + kind; };
+    var restore = function () { label.textContent = orig; btn.disabled = false; };
+    label.textContent = m.sending; btn.disabled = true; say('', '');
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      label.textContent = m.sent;
+      say(formId === 'review-form' ? m.okRev : m.ok, 'ok');
+      form.reset(); if (formId === 'review-form') paintStars(0);
+      setTimeout(restore, 4000);
+    }).catch(function () {
+      label.textContent = m.error; say(m.err, 'err');
+      setTimeout(restore, 3000);
+    });
+  });
+}
+handleForm('project-form', 'submit-btn', 'project-status');
+handleForm('review-form', 'review-submit-btn', 'review-status');
+
+// ===== Cookies =====
+var banner = $('#cookie-banner');
+function getConsent() { try { return localStorage.getItem('axis-consent'); } catch (e) { return null; } }
+function setConsent(v) { try { localStorage.setItem('axis-consent', v); } catch (e) {} }
+function clearAnalyticsCookies() {
+  var host = location.hostname;
+  var domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
+  document.cookie.split(';').forEach(function (c) {
+    var name = c.split('=')[0].trim();
+    if (/^(_ga|_gid|_clck|_clsk)/.test(name)) domains.forEach(function (d) { document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); });
+  });
+}
+if (!getConsent()) banner.classList.add('show');
+$('#cookie-accept').addEventListener('click', function () { setConsent('accepted'); banner.classList.remove('show'); axisLoadAnalytics(); });
+$('#cookie-reject').addEventListener('click', function () {
+  var was = getConsent() === 'accepted';
+  setConsent('rejected'); banner.classList.remove('show'); clearAnalyticsCookies();
+  if (was) location.reload();
+});
+$('#cookie-settings').addEventListener('click', function () { banner.classList.add('show'); });
+
+// Idioma guardado ou do navegador
+})();
+</script>
+</body>
+</html>
